@@ -30,7 +30,7 @@
 <div class="loading-screen" id="loading-screen" role="status" aria-live="polite" aria-label="Loading FKPA Global">
     <img src="{{ url_for('static', filename='logos/Fortkobbe Logo.svg') }}" alt="" class="loading-screen-logo">
     <span class="loading-screen-mark" aria-hidden="true"></span>
-    <p class="loading-screen-label">FKPA Global</p>
+    
     <p class="loading-screen-message">Preparing your global perspective</p>
 </div>
 <header>
@@ -47,7 +47,7 @@
     <nav>
         <ul id="nav-menu">
             <li><a href="/">Home</a></li>
-            <li><a href="/#about">About</a></li>
+            <li><a href="/#about-value">About</a></li>
             <li><a href="/#services">Services</a></li>
             <li><a href="/#acquisition-lifecycle">How We Work</a></li>
             <li><a href="/#vaults">Global Storage</a></li>
@@ -114,30 +114,51 @@
         </div>
     </div>
 </section>
-    
-<section id="about" class="about">
-    <div class="about-grid">
-        <div class="about-image">
-            <img src="{{ url_for('static', filename='images/Media (13).jfif') }}" alt="About FKPA Global">
-        </div>
 
-        <div class="about-content">
-            <div class="section-header">
-                <h2>About Us</h2>
+<!-- ABOUT FEATURE SECTION (DIAGONAL SPLIT MATCHING MOCKUP) -->
+<section id="about-value" class="about-value-section">
+    <!-- Left Diagonal Gold Bars Image Panel -->
+    <div class="av-left-media" aria-hidden="true">
+        <img src="{{ url_for('static', filename='images/Global Gold Bullion Prestige.png') }}" alt="">
+    </div>
+
+    <!-- Crisp Diagonal Gold Divider Line -->
+    <svg class="av-diagonal-line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <line x1="18" y1="0" x2="43" y2="100" stroke="#c5a059" stroke-width="0.22" stroke-opacity="0.65" />
+    </svg>
+
+    <div class="about-value-inner">
+        <div class="about-value-grid">
+            
+            <!-- Left Spacer keeping text strictly to the right of the diagonal line -->
+            <div class="about-value-visual-spacer" aria-hidden="true"></div>
+            
+            <!-- Center Content Column -->
+            <div class="about-value-content fade-up">
+                <div class="av-eyebrow">
+                    <span class="av-line" aria-hidden="true"></span>
+                </div>
+
+                <h2 class="av-title">
+                    ABOUT US
+                </h2>
+
+                    <p>
+                FKPA Global FZCO specializes in physical gold and silver transactions across eligible international markets. Beyond executing the purchase, we help clients answer the practical question that follows: where and how to hold their bullion. Rather than restricting you to a single destination, we match your objectives with vetted independent vaulting operators including Fort Kobbe Management Corp.
+                
             </div>
-            <p>
-                FKPA Global FZCO specializes in physical gold and silver transactions across eligible international markets. Beyond executing the purchase, we help clients answer the practical question that follows: where and how to hold their bullion. Rather than restricting you to a single destination, we match your objectives with vetted independent vaulting operators—including Fort Kobbe Management Corp. in Panama or alternative hubs worldwide—delivering a discreet, tailored advisory experience.
-            </p>
+
+        
         </div>
     </div>
 </section>
-    
+
 <section class="premium-horizontal-banner">
     <div class="container">
         <div class="phb-content gold-glow fade-up">
             <div class="phb-text">
                 <h2>A Central Point of Contact</h2>
-                <p style="text-align:justify">Cross-border bullion ownership demands careful coordination—from sourcing and insured transit to selecting the right custody hub. We streamline every stage under one roof so you acquire globally, vault securely, and retain direct title throughout.</p>
+                <p style="text-align:justify">Cross-border bullion ownership demands careful coordination from sourcing and insured transit to selecting the right custody hub. We streamline every stage under one roof so you acquire globally, vault securely, and retain direct title throughout.</p>
             </div>
             
             <div class="phb-action">
@@ -303,33 +324,78 @@
         </div>
     </div>
 </section>
-
-<section id="vaults" class="vault-section">
-    <div class="section-header fade-up">
+<section id="about-partner" class="global-partner-section" style="background-image: linear-gradient(90deg, rgba(5, 5, 5, 0.94) 0%, rgba(5, 5, 5, 0.82) 48%, rgba(5, 5, 5, 0.18) 85%, rgba(5, 5, 5, 0.35) 100%), url('{{ url_for('static', filename='images/Golden Earth in Deep Space.png') }}');">
+    <div class="global-partner-inner">
+        <div class="gp-content fade-up">
+         <div class="section-header">
+             <div class="section-header fade-up">
         <h2>International Precious Metals Storage</h2>
         <p>Every investor's custody needs differ. Rather than imposing a rigid model, we assess your logistical and jurisdictional priorities before connecting you with suitable third-party vaulting operators.</p>
+   <br>
+        <p>When your strategy calls for another financial center, we leverage our international network to identify and introduce accredited custody facilities in alternative jurisdictions.</p>
+
     </div>
     
-    <div class="vault-feature-card gold-glow fade-up fade-delay-1">
-        <div class="vault-feature-media">
-            <img src="{{ url_for('static', filename='images/hh1.jfif') }}" alt="Global Vaulting Hubs">
-            <div class="vault-feature-overlay"></div>
-        </div>
-        <div class="vault-feature-content">
-            <h3>Global Vaulting Hubs</h3>
-            <p>When your strategy calls for another financial center, we leverage our international network to identify and introduce accredited custody facilities in alternative jurisdictions.</p>
-            <div class="vault-feature-action">
-                <a href="#contact" class="btn btn-outline">Discuss Custody Options</a>
+<br><br>
+
+            <div class="gp-pillars fade-up fade-delay-1">
+                <div class="gp-pillar-item">
+                    <div class="gp-pillar-icon" aria-hidden="true">
+                        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M16 3L6 7.5v7.5c0 6.8 4.3 13 10 15 5.7-2 10-8.2 10-15V7.5L16 3z"/>
+                            <path d="M11.5 16l3 3 6-6.5"/>
+                        </svg>
+                    </div>
+                    <span class="gp-pillar-label">SECURE<br>TRANSACTIONS</span>
+                </div>
+
+                <div class="gp-pillar-divider" aria-hidden="true"></div>
+
+                <div class="gp-pillar-item">
+                    <div class="gp-pillar-icon" aria-hidden="true">
+                        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M9 5h14l5 7-12 15L4 12l5-7z"/>
+                            <path d="M4 12h24M11 5l-2 7 7 15 7-15-2-7"/>
+                        </svg>
+                    </div>
+                    <span class="gp-pillar-label">PROVEN<br>EXPERTISE</span>
+                </div>
+
+                <div class="gp-pillar-divider" aria-hidden="true"></div>
+
+                <div class="gp-pillar-item">
+                    <div class="gp-pillar-icon" aria-hidden="true">
+                        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <circle cx="16" cy="16" r="11"/>
+                            <ellipse cx="16" cy="16" rx="5.5" ry="11"/>
+                            <path d="M5.5 12.5h21M5.5 19.5h21"/>
+                        </svg>
+                    </div>
+                    <span class="gp-pillar-label">GLOBAL<br>REACH</span>
+                </div>
+
+                <div class="gp-pillar-divider" aria-hidden="true"></div>
+
+                <div class="gp-pillar-item">
+                    <div class="gp-pillar-icon" aria-hidden="true">
+                        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M4 13l5-5 5 3h4l5-3 5 5-4 5-6 6-3-2-3 2-6-6-4-5z"/>
+                            <path d="M11 14l4 4M15 12l4 4"/>
+                        </svg>
+                    </div>
+                    <span class="gp-pillar-label">LONG-TERM<br>VALUE</span>
+                </div>
             </div>
         </div>
     </div>
 </section>
 
-<section class="immersive-break" style="background-image: linear-gradient(rgba(5,5,5,0.85), rgba(5,5,5,0.85)), url('{{ url_for('static', filename='images/qeQ6NeQG.png') }}');">
+
+<section class="immersive-break" style="background-image: linear-gradient(rgba(5,5,5,0.85), rgba(5,5,5,0.85)), url('{{ url_for('static', filename='images/') }}');">
     <div class="section-header services-header" style="justify-content:center;">
         <h2>Purchase Globally. Store Appropriately.</h2>
         <p style="max-width:800px; text-align:center;">
-            Direct physical ownership backed by seamless execution—giving you clarity, security, and control across borders.
+            Direct physical ownership backed by seamless execution giving you clarity, security, and control across borders.
         </p>
     </div>
 </section>
@@ -417,7 +483,7 @@
                     {{ site_icon('CA2A512E-DA4A-483B-8DDD-EEC20BC33D13.png') }}
                 </div>
                 <h3>Tangible Assets</h3>
-                <p>100% focused on allocated physical bullion—never paper proxies or synthetic derivatives.</p>
+                <p>100% focused on allocated physical bullion never paper proxies or synthetic derivatives.</p>
             </div>
 
             <div class="hallmark-stamp">
