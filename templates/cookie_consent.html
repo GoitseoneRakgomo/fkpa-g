@@ -1,0 +1,48 @@
+<section class="cookie-consent" id="cookie-consent" role="region" aria-label="Cookie preferences" aria-describedby="cookie-consent-description">
+    <div class="cookie-consent-copy">
+        <h2 id="cookie-consent-title" tabindex="-1">Your privacy matters</h2>
+        <p id="cookie-consent-description">We use necessary cookies to keep this site working. You can accept or reject optional cookies used to improve your experience. <a href="/cookies">Read our Cookie Policy</a>.</p>
+        <p class="cookie-consent-status" id="cookie-consent-status" role="status" aria-live="polite" hidden></p>
+    </div>
+    <div class="cookie-consent-actions">
+        <button class="cookie-consent-button cookie-consent-reject" id="cookie-consent-reject" type="button">Reject optional</button>
+        <button class="cookie-consent-button cookie-consent-accept" id="cookie-consent-accept" type="button">Accept all</button>
+    </div>
+</section>
+
+<script>
+    (() => {
+        const consentKey = 'fkpa-cookie-consent-v1';
+        const banner = document.getElementById('cookie-consent');
+        const status = document.getElementById('cookie-consent-status');
+
+        if (!banner || !status) return;
+
+        let savedConsent;
+        try {
+            savedConsent = window.localStorage.getItem(consentKey);
+        } catch (error) {
+            status.hidden = false;
+            status.textContent = 'Your browser could not load your saved cookie preference. Please choose an option below.';
+        }
+
+        const hasSavedConsent = savedConsent === 'accepted' || savedConsent === 'rejected';
+        banner.hidden = hasSavedConsent;
+
+        const saveConsent = choice => {
+            try {
+                window.localStorage.setItem(consentKey, choice);
+            } catch (error) {
+                status.hidden = false;
+                status.textContent = 'Your choice could not be saved. Please enable browser storage and try again.';
+                return;
+            }
+
+            status.hidden = true;
+            banner.hidden = true;
+        };
+
+        document.getElementById('cookie-consent-accept').addEventListener('click', () => saveConsent('accepted'));
+        document.getElementById('cookie-consent-reject').addEventListener('click', () => saveConsent('rejected'));
+    })();
+</script>

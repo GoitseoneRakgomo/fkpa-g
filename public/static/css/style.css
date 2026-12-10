@@ -4720,7 +4720,7 @@ header .header-btn-wrap .btn {
 
 /* 2. Footer Brand Tagline ("PRIVATE • PERSONAL • INTERNATIONAL") */
 .footer-brand-values {
-    font-size: 13px !important;
+    font-size: 10.4px !important;
     letter-spacing: 0.2em !important;
     font-family: var(--font-wide) !important;
 }
@@ -5421,7 +5421,7 @@ section.hero-container,
 .exclusion-card p {
     color: rgba(255, 255, 255, 0.58);
     margin: 0;
-    text-align: left !important;
+    text-align: justify !important;
 }
 
 @media (max-width: 1024px) {
@@ -5971,7 +5971,7 @@ section.about-value-section,
     font-size: 16px !important;
     line-height: 1.85 !important;
     color: rgba(255, 255, 255, 0.72) !important;
-    text-align: left !important;
+    text-align: justify !important;
     max-width: 580px;
     margin-bottom: 38px;
 }
@@ -6253,7 +6253,7 @@ section.about-value-section,
     font-size: 15px !important;
     line-height: 1.8 !important;
     color: rgba(255, 255, 255, 0.78) !important;
-    text-align: left !important;
+    text-align: justify !important;
     max-width: 530px;
     margin-bottom: 36px !important;
     margin-left: 0 !important;
@@ -6724,5 +6724,280 @@ body > section#contact .contact-left,
 @media (max-width: 1180px) {
     .premium-horizontal-banner .phb-text h2 {
         white-space: normal !important;
+    }
+}
+/* =========================================================
+   MATCH ABOUT SECTION GOLD TONE TO HERO SECTION
+   ========================================================= */
+
+.av-left-media img {
+    filter: brightness(0.78) contrast(1.06) saturate(0.68) sepia(0.22) hue-rotate(-4deg) !important;
+}
+
+/* Adds a subtle dark atmospheric tint over the bars matching .hero-video-overlay */
+.av-left-media::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(8, 8, 8, 0.28);
+    z-index: 1;
+    pointer-events: none;
+}
+
+.av-left-media::after {
+    z-index: 2;
+}
+
+/* Cookie consent prompt */
+.cookie-consent {
+    position: fixed;
+    z-index: 10000;
+    right: 24px;
+    bottom: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+    width: min(760px, calc(100vw - 48px));
+    padding: 24px 28px;
+    color: #fff;
+    background: #111;
+    border: 1px solid rgba(197, 160, 89, 0.55);
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
+}
+
+.cookie-consent[hidden] {
+    display: none;
+}
+
+.cookie-consent-copy {
+    flex: 1 1 auto;
+}
+
+.cookie-consent h2 {
+    margin: 0 0 8px;
+    color: var(--gold-primary, #c5a059);
+    font-family: var(--font-wide, sans-serif);
+    font-size: 17px;
+    letter-spacing: 0.04em;
+}
+
+.cookie-consent p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.78);
+    font-family: var(--font-serif, sans-serif);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.cookie-consent p a {
+    color: var(--gold-primary, #c5a059);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.cookie-consent .cookie-consent-status {
+    margin-top: 8px;
+    color: #f0c878;
+}
+
+.cookie-consent-actions {
+    display: flex;
+    flex: 0 0 auto;
+    gap: 10px;
+}
+
+.cookie-consent-button {
+    min-height: 42px;
+    padding: 0 16px;
+    border: 1px solid var(--gold-primary, #c5a059);
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.cookie-consent-reject {
+    color: #fff;
+    background: transparent;
+}
+
+.cookie-consent-accept {
+    color: #111;
+    background: var(--gold-primary, #c5a059);
+}
+
+.cookie-consent-reject:hover,
+.cookie-consent-reject:focus-visible {
+    color: #111;
+    background: var(--gold-primary, #c5a059);
+}
+
+.cookie-consent-accept:hover,
+.cookie-consent-accept:focus-visible {
+    color: #fff;
+    background: transparent;
+}
+
+.cookie-consent-button:focus-visible,
+.cookie-consent a:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+    .cookie-consent {
+        right: 12px;
+        bottom: 12px;
+        align-items: stretch;
+        flex-direction: column;
+        gap: 16px;
+        width: calc(100vw - 24px);
+        padding: 20px;
+    }
+
+    .cookie-consent-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .cookie-consent-button {
+        padding: 0 10px;
+    }
+
+}
+/* =========================================================
+   MARKET STRIP DISCLAIMER LINE (UNDER SILVER & SOURCE)
+   ========================================================= */
+
+.market-strip-disclaimer-note {
+    grid-column: 2 / 4;
+    justify-self: end;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0;
+    text-align: right;
+    color: rgba(255, 255, 255, 0.42);
+    font-family: var(--type-body-font);
+    font-size: 9.5px;
+    letter-spacing: 0.04em;
+    line-height: 1.4;
+    padding-top: 3px;
+    border-top: 1px solid rgba(197, 160, 89, 0.14);
+}
+
+/* Hide disclaimer line when the market strip is collapsed or closed */
+.market-strip.is-collapsed .market-strip-disclaimer-note,
+.market-strip.is-closed .market-strip-disclaimer-note {
+    display: none;
+}
+
+@media (max-width: 700px) {
+    .market-strip-disclaimer-note {
+        grid-column: 1 / -1;
+        justify-self: stretch;
+        text-align: left;
+        font-size: 9px;
+    }
+}
+
+/* Keep the footer seal centered across tablet and mobile layouts. */
+@media (max-width: 1024px) {
+    .footer-main-links .footer-seal-col {
+        grid-column: 1 / -1 !important;
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        width: 100% !important;
+        margin: 0 auto 30px !important;
+        padding: 0 !important;
+    }
+
+    .footer-main-links .footer-seal-col .circular-seal {
+        margin: 0 auto !important;
+        left: auto !important;
+    }
+}
+
+/* Give the About section a balanced stacked layout on tablets and phones. */
+@media (max-width: 1024px) {
+    #about-value.about-value-section {
+        padding: 0 0 56px !important;
+    }
+
+    #about-value .av-left-media {
+        width: 100% !important;
+        height: clamp(220px, 32vw, 300px) !important;
+        margin: 0 0 28px !important;
+    }
+
+    #about-value .about-value-inner {
+        width: 100%;
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 0 clamp(24px, 6vw, 56px) !important;
+        box-sizing: border-box;
+    }
+
+    #about-value .about-value-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 0 !important;
+    }
+
+    #about-value .about-value-visual-spacer {
+        display: none !important;
+    }
+
+    #about-value .about-value-content,
+    #about-value .about-value-content.fade-up.show {
+        width: 100% !important;
+        max-width: 760px !important;
+        margin: 0 auto !important;
+        padding: 0 !important;
+        align-items: flex-start !important;
+        transform: none !important;
+        box-sizing: border-box;
+    }
+
+    #about-value h2.av-title {
+        margin: 0 0 16px !important;
+        font-size: clamp(32px, 4.5vw, 42px) !important;
+        line-height: 1.15 !important;
+        text-align: left !important;
+    }
+
+    #about-value .about-value-content > p.av-description {
+        width: 100% !important;
+        max-width: 68ch !important;
+        margin: 0 !important;
+        font-size: clamp(16px, 1.8vw, 17px) !important;
+        line-height: 1.75 !important;
+        text-align: justify !important;
+    }
+}
+
+@media (max-width: 640px) {
+    #about-value.about-value-section {
+        padding-bottom: 44px !important;
+    }
+
+    #about-value .av-left-media {
+        height: clamp(190px, 35vw, 220px) !important;
+        margin-bottom: 24px !important;
+    }
+
+    #about-value .about-value-inner {
+        padding-right: 22px !important;
+        padding-left: 22px !important;
+    }
+
+    #about-value h2.av-title {
+        margin-bottom: 12px !important;
+        font-size: clamp(30px, 8vw, 36px) !important;
+    }
+
+    #about-value .about-value-content > p.av-description {
+        font-size: 16px !important;
+        line-height: 1.7 !important;
     }
 }
