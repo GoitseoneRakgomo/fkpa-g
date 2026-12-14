@@ -7001,3 +7001,167 @@ body > section#contact .contact-left,
         line-height: 1.7 !important;
     }
 }
+/* =========================================================
+   VERTICALLY CENTER HERO TEXT CONTENT
+   ========================================================= */
+
+body > section.hero-container,
+section.hero-container,
+.hero-container {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    min-height: calc(100vh - 155px) !important; /* Accounts for sticky header + market strip */
+    padding-top: 40px !important;
+    padding-bottom: 40px !important;
+}
+
+.hero-container .hero-content {
+    margin-top: auto !important;
+    margin-bottom: auto !important;
+}
+
+/* Remove the extra top offset from the leading <br> inside .hero-title */
+.hero-title > br:first-child {
+    display: none !important;
+}
+
+@media (max-width: 850px) {
+    body > section.hero-container,
+    section.hero-container,
+    .hero-container {
+        min-height: calc(100vh - 120px) !important;
+        padding-top: 40px !important;
+        padding-bottom: 40px !important;
+    }
+}
+/* =========================================================
+   ALIGN ABOUT TEXT RIGHT-FLUSH WITH HEADER CTA & REDUCE WIDTH 15%
+   ========================================================= */
+
+@media (min-width: 1025px) {
+    .about-value-grid {
+        display: flex !important;
+        justify-content: flex-end !important;
+        align-items: center !important;
+        width: 100% !important;
+    }
+
+    .about-value-visual-spacer {
+        display: none !important;
+    }
+
+    .about-value-content,
+    .about-value-content.fade-up.show {
+        /* 15% narrower than the previous 58% content column (~49%) and anchored flush right */
+        width: 49% !important;
+        max-width: 49% !important;
+        margin-left: auto !important;
+        margin-right: 0 !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        transform: translateY(-15%) !important;
+    }
+
+    .about-value-section p.av-description,
+    .about-value-content p {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin-right: 0 !important;
+    }
+}
+
+@media (max-width: 1024px) {
+    .about-value-grid {
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+    }
+
+    .about-value-content,
+    .about-value-content.fade-up.show {
+        width: 100% !important;
+        max-width: 100% !important;
+        transform: none !important;
+    }
+}
+/* =========================================================
+   COOKIE RIBBON LAYOUT OVERRIDE (MATCHES ANY COOKIE CLASS/ID)
+   ========================================================= */
+
+/* 1. Force the ribbon and its inner layout container to stack vertically (text on top, buttons below) */
+[id*="cookie"]:not(a):not(button):not(p):not(h1):not(h2):not(h3):not(h4):not(span),
+[class*="cookie"]:not(a):not(button):not(p):not(h1):not(h2):not(h3):not(h4):not(span) {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+}
+
+/* 2. Make the text wrapper, heading, and paragraph span the full width of the ribbon */
+[id*="cookie"] > div,
+[class*="cookie"] > div {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: none !important;
+}
+
+/* 3. Keep "YOUR PRIVACY MATTERS" on a single line */
+[id*="cookie"] h1,
+[id*="cookie"] h2,
+[id*="cookie"] h3,
+[id*="cookie"] h4,
+[class*="cookie"] h1,
+[class*="cookie"] h2,
+[class*="cookie"] h3,
+[class*="cookie"] h4 {
+    width: 100% !important;
+    max-width: none !important;
+    white-space: nowrap !important;
+    margin-bottom: 12px !important;
+}
+
+/* 4. Expand the paragraph beneath the heading to align with the full ribbon width */
+[id*="cookie"] p,
+[class*="cookie"] p {
+    width: 100% !important;
+    max-width: 100% !important;
+    text-align: left !important;
+    margin-bottom: 22px !important;
+}
+
+/* 5. Place the buttons side-by-side underneath the paragraph */
+[id*="cookie"] > div:has(button),
+[class*="cookie"] > div:has(button),
+[id*="cookie"] [class*="action"],
+[class*="cookie"] [class*="action"],
+[id*="cookie"] [class*="btn"],
+[class*="cookie"] [class*="btn"] {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 14px !important;
+    width: 100% !important;
+    margin-left: 0 !important;
+    margin-top: 0 !important;
+}
+
+/* Mobile responsiveness: allow title wrapping and stacked buttons on small screens */
+@media (max-width: 640px) {
+    [id*="cookie"] h1,
+    [id*="cookie"] h2,
+    [id*="cookie"] h3,
+    [id*="cookie"] h4,
+    [class*="cookie"] h1,
+    [class*="cookie"] h2,
+    [class*="cookie"] h3,
+    [class*="cookie"] h4 {
+        white-space: normal !important;
+    }
+
+    [id*="cookie"] > div:has(button),
+    [class*="cookie"] > div:has(button) {
+        flex-direction: column !important;
+        width: 100% !important;
+    }
+}
